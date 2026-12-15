@@ -52,5 +52,3 @@ CREATE TABLE loans (
     FOREIGN KEY (book_id) REFERENCES books (id),
     FOREIGN KEY (reservation_id) REFERENCES reservations(id)
 );
-
-
