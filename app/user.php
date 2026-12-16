@@ -7,18 +7,18 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 
 $host = "localhost";
 $dbname = "mylibrary";
-$username = "root";
-$password = "";
+$dbusername = "root";
+$dbpassword = "";
 
 $conn = new PDO(
     "mysql:host=$host;dbname=$dbname;charset=utf8mb4",
-    $username,
-    $password
+    $dbusername,
+    $dbpassword
 );
 
 $sql = "SELECT * FROM roles";
 
-$result = $conn->query($sql);
+$statement = $conn->query($sql);
 ?>
 
 <!DOCTYPE html>
@@ -45,10 +45,11 @@ $result = $conn->query($sql);
             <input type="password" id="password" name="password">
         </div>
 
-        <?php if ($result->rowCount() > 0): ?>
+        <?php
+        if ($statement->rowCount() > 0):
 
-            <?php while ($row = $result->fetch(PDO::FETCH_ASSOC)): ?>
-
+            while ($row = $statement->fetch(PDO::FETCH_ASSOC)):
+        ?>
                 <div>
                     <input
                         type="radio"
@@ -62,9 +63,11 @@ $result = $conn->query($sql);
 
             <?php endwhile; ?>
 
-        <?php endif; ?>
+        <?php
+        endif;
+        ?>
 
-        <?php unset($result); ?>
+        <?php unset($statement); ?>
 
         <div>
             <label for="registration-code">Registration Code</label>
@@ -74,6 +77,7 @@ $result = $conn->query($sql);
             <button type="submit">Register</button>
         </div>
     </form>
+    
 </body>
 
 </html>
