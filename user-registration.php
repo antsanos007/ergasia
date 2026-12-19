@@ -9,6 +9,17 @@ $username = $_POST['username'] ?? '';
 $email = $_POST['email'] ?? '';
 $password = $_POST['password'] ?? '';
 $role_id = $_POST['role_id'] ?? '';
+$registration_code = $_POST['registration-code'] ?? '';
+
+if ($role_id === "1" && $registration_code !== "MEMB2026") {
+    header('Location: /prototype/user.php?error-code=reg-code');
+    exit;
+}
+
+if ($role_id === "2" && $registration_code !== "LIBR2026") {
+    header('Location: /prototype/user.php?error-code=reg-code');
+    exit;
+}
 
 $host = "localhost";
 $dbname = "mylibrary";
@@ -25,19 +36,12 @@ $stmt->execute([
     ':password' => password_hash($password, PASSWORD_DEFAULT),
     ':role_id' => $role_id
 ]);
+
+ require_once 'includes/auth.php';
+            $_SESSION['username'] = $username;
+            $_SESSION['role_id'] = $role_id;
+
+            header('Location: /prototype/dashboard.php');
+            exit;
+
 ?>
-
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-
-<body>
-    <p>Thank you <?php echo $username;  ?></p>
-</body>
-
-</html>

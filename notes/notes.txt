@@ -1,0 +1,6 @@
+Create Database:
+
+1. execute sql file: database/library.sql
+2. execute sql file: database/alter-library.sql
+3. create data execute sql file: database/create-data.sql
+
