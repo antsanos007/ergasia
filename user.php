@@ -10,8 +10,24 @@ if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
 $error_code = $_GET['error-code'] ?? '';
 
 $error_msg = "";
-if ($error_code === "reg-code") {
+if ($error_code === "error-reg-code") {
     $error_msg = "Λάθος Registration Code για τον ρόλο που επιλέξατε.";
+}
+
+elseif ($error_code === "error-role") {
+    $error_msg = "Μη επιτρεπτός ρόλος.";
+}
+
+elseif ($error_code === "error-empty-fields") {
+    $error_msg = "Όλα τα πεδία είναι υποχρεωτικά.";
+}
+
+elseif ($error_code === "duplicate-email") {
+    $error_msg = "Το email που καταχωρήσατε υπάρχει ήδη.";
+}
+
+elseif ($error_code === "unknown-error") {
+    $error_msg = "Παρουσιάστηκε άγνωστο πρόβλημα. Παρακαλώ δοκιμάστε ξανά.";
 }
 
 require_once 'includes/db.php';
@@ -35,21 +51,21 @@ require 'includes/header.php';
             <div class="field">
                 <label class="label" for="username">Username</label>
                 <div class="control">
-                    <input class="input" type="text" id="username" name="username">
+                    <input class="input" type="text" id="username" name="username" required>
                 </div>
             </div>
 
             <div class="field">
                 <label class="label" for="email">Email</label>
                 <div class="control">
-                    <input class="input" type="email" id="email" name="email">
+                    <input class="input" type="email" id="email" name="email" required>
                 </div>
             </div>
 
             <div class="field">
                 <label class="label" for="password">Password</label>
                 <div class="control">
-                    <input class="input" type="password" id="password" name="password">
+                    <input class="input" type="password" id="password" name="password" required>
                 </div>
             </div>
 
@@ -70,7 +86,7 @@ require 'includes/header.php';
             <div class="field">
                 <label class="label" for="registration-code">Registration Code</label>
                 <div class="control">
-                    <input class="input" type="text" id="registration-code" name="registration-code">
+                    <input class="input" type="text" id="registration-code" name="registration-code" required>
                 </div>
             </div>
 
